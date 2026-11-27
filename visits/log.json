@@ -212,7 +212,8 @@
 "country": "United States",
 "region": "Iowa",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "LV4Rfox3wj2N",
@@ -225,7 +226,8 @@
 "country": "United States",
 "region": "Iowa",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "lJOG1RHPpWWu",
@@ -238,7 +240,8 @@
 "country": "United States",
 "region": "Iowa",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "dvn83Cgr5bZl",
@@ -251,6 +254,30 @@
 "country": "United States",
 "region": "Iowa",
 "city": "",
+"n": 1,
+"mailed": true
+},
+{
+"id": "gn5gDd0ptE4w",
+"t": 1795760770,
+"sid": "2yrshkmk",
+"page": "Every Frame Has a Story",
+"device": "computer",
+"src": "direct link",
+"tz": "America/Los Angeles",
+"country": "United States",
+"region": "Iowa",
+"city": "",
+"n": 1
+},
+{
+"id": "D8L9yxG3FOKW",
+"t": 1795760847,
+"sid": "qmhy4l7g",
+"page": "Every Frame Has a Story",
+"device": "computer",
+"src": "direct link",
+"tz": "America/Los Angeles",
 "n": 1
 }
 ],
@@ -636,7 +663,87 @@
 "t0": 1795684182,
 "t1": 1795684188,
 "mailed": true
+},
+"2yrshkmk": {
+"day": "2026-11-27",
+"first": "2026-11-27",
+"n": 1,
+"from": "direct link",
+"device": "computer",
+"tz": "America/Los Angeles",
+"country": "United States",
+"region": "Iowa",
+"city": "",
+"secs": 10,
+"span": 9,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795760777,
+"t1": 1795760777,
+"mailed": true
+},
+"qmhy4l7g": {
+"day": "2026-11-27",
+"first": "2026-11-27",
+"n": 1,
+"from": "direct link",
+"device": "computer",
+"tz": "America/Los Angeles",
+"country": "",
+"region": "",
+"city": "",
+"secs": 23,
+"span": 28,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795760862,
+"t1": 1795760869,
+"mailed": true
+},
+"e623e0ve": {
+"day": "2026-11-27",
+"first": "2026-11-27",
+"n": 2,
+"from": "direct link",
+"device": "computer",
+"tz": "America/Los Angeles",
+"country": "United States",
+"region": "Iowa",
+"city": "",
+"secs": 21,
+"span": 20,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795760862,
+"t1": 1795760862,
+"mailed": true
+},
+"kse190ex": {
+"day": "2026-11-27",
+"first": "2026-11-27",
+"n": 2,
+"from": "direct link",
+"device": "computer",
+"tz": "America/Los Angeles",
+"country": "United States",
+"region": "Iowa",
+"city": "",
+"secs": 22,
+"span": 20,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795760863,
+"t1": 1795760863,
+"mailed": true
 }
 },
-"updated": 1795695274
+"updated": 1795791325
 }
