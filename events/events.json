@@ -1,6 +1,30 @@
 {
-  "updated": "2026-10-25T09:33:55Z",
+  "updated": "2026-11-28T08:55:48Z",
   "events": [
+    {
+      "id": "1Q8joLhLsQ7MoJJC-nG2GfI6bjiUb3mr7",
+      "title": "Synergia",
+      "name": "SYNERGIA 1 .mp4",
+      "drive": "https://drive.google.com/file/d/1Q8joLhLsQ7MoJJC-nG2GfI6bjiUb3mr7/view",
+      "poster": "/assets/events/1Q8joLhLsQ7MoJJC-nG2GfI6bjiUb3mr7.jpg",
+      "preview": "/assets/events/1Q8joLhLsQ7MoJJC-nG2GfI6bjiUb3mr7.mp4",
+      "width": 1280,
+      "height": 720,
+      "duration": 67.8,
+      "size": 59107699
+    },
+    {
+      "id": "1EXk38ixJVDri1q7ZYynbk2UwojQMyK0L",
+      "title": "Synergia concert",
+      "name": "CONCERT SYERGIA 01 .mp4",
+      "drive": "https://drive.google.com/file/d/1EXk38ixJVDri1q7ZYynbk2UwojQMyK0L/view",
+      "poster": "/assets/events/1EXk38ixJVDri1q7ZYynbk2UwojQMyK0L.jpg",
+      "preview": "/assets/events/1EXk38ixJVDri1q7ZYynbk2UwojQMyK0L.mp4",
+      "width": 1920,
+      "height": 1080,
+      "duration": 44.7,
+      "size": 338293087
+    },
     {
       "id": "12-BPG_hkSKi9WCRI3EiqZJUKyRyuOAp_",
       "title": "Event highlights",
