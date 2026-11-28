@@ -263,3 +263,46 @@ footer.site-footer .footer-note br{display:none}
  .reference-opening .holo-9{left:calc(60% - 22px);right:auto}
  .reference-opening .holo-10{left:calc(80% - 22px);right:auto}
 }
+
+/* ---- Premium feel ---- */
+/* 1. Film grain over everything (still on phones, slowly shifting on desktop) */
+body::after{content:'';position:fixed;inset:-40%;z-index:2147483000;pointer-events:none;opacity:.07;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body::after{animation:ss-grain .9s steps(5) infinite}}
+@keyframes ss-grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* 2. Opening slate (first visit to the home page) */
+html.ss-intro body:before{content:'';position:fixed;inset:0;z-index:2147483001;background:#07080b;animation:ss-safety 0s linear 3s forwards}
+@keyframes ss-safety{to{visibility:hidden}}
+.ss-slate{position:fixed;inset:0;z-index:2147483001;display:grid;place-items:center;background:#07080b;color:#f0ece4;overflow:hidden;transition:clip-path .8s var(--ease-out),opacity .8s var(--ease-out);clip-path:inset(0 0 0 0)}
+.ss-slate.is-out{clip-path:inset(50% 0 50% 0);opacity:.6;pointer-events:none}
+.ss-bar{position:absolute;left:0;right:0;height:11vh;background:#000;transition:transform .8s var(--ease-out)}
+.ss-bar-top{top:0}.ss-bar-bottom{bottom:0}
+.ss-slate-in{display:grid;justify-items:center;gap:16px;animation:ss-in .7s var(--ease-out) both}
+.ss-mark{font:600 clamp(56px,9vw,96px)/1 'Space Grotesk',Arial,sans-serif;letter-spacing:-.06em}
+.ss-mark span{color:var(--accent)}
+.ss-tc{font:500 14px/20px 'Space Grotesk',monospace;font-variant-numeric:tabular-nums;letter-spacing:.12em;color:#ff8a5c}
+.ss-role{font-size:12px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:#8e9097}
+@keyframes ss-in{from{opacity:0;transform:translateY(12px) scale(.98)}}
+
+/* 4. Cuts between pages: the old page closes like a letterbox and the new one opens out of black */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:ss-cut-out .32s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:ss-cut-in .55s var(--ease-out) .08s both}
+@keyframes ss-cut-out{to{opacity:0;clip-path:inset(12% 0 12% 0)}}
+@keyframes ss-cut-in{from{opacity:0;clip-path:inset(12% 0 12% 0)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* 5. Restraint: one headline weight and tracking, quieter labels on cards, calmer service colours */
+.footer-line,.edition-two .page-intro h2,main h2{font-weight:500}
+.footer-line,main h2{letter-spacing:-.05em}
+.arc-caption small,.iv-meta small,.ad-meta small,.fs-meta,.inline-project-details .meta,.edition-two .work-scene .inline-project-details .meta{text-transform:none;letter-spacing:.02em}
+.inline-project-details .meta{color:#8e9097}
+.service-row svg.mg{filter:saturate(.5) brightness(.9);transition:filter .6s var(--ease-out)}
+.service-row:hover svg.mg,.service-row:focus-within svg.mg{filter:none}
+@media (hover:none){.service-row svg.mg{filter:saturate(.7)}}
+
+/* Smooth scrolling (Lenis) housekeeping */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-stopped{overflow:clip}
+.lenis.lenis-smooth iframe{pointer-events:none}
