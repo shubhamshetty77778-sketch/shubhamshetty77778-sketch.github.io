@@ -5,7 +5,7 @@
 (()=>{
 'use strict';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const lowData=(()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||'')))}catch(e){return false}})();
+const lowData=(()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))}catch(e){return false}})();
 const phone=matchMedia('(max-width: 760px)');
 
 const cursor=document.querySelector('.cursor');
@@ -23,8 +23,8 @@ async function load(node){
  const href=e=>base+'projects/event.html#'+coll+':'+encodeURIComponent(e.id);
  return {list,asset,href};
 }
-const play=v=>{if(!v||reduce.matches||lowData)return;if(!v.src)v.src=v.dataset.src;const p=v.play();if(p)p.then(()=>v.classList.add('is-playing')).catch(()=>{})};
-const stop=v=>{if(!v)return;if(!v.paused)v.pause()};
+const play=v=>{if(!v||reduce.matches||lowData)return;if(!v.src)v.src=v.dataset.src;const p=v.play();if(p)p.then(()=>{v.classList.remove('wants-play');v.classList.add('is-playing')}).catch(()=>v.classList.add('wants-play'))};
+const stop=v=>{if(!v)return;v.classList.remove('wants-play');if(!v.paused)v.pause()};
 const playCursor=n=>{if(!cursor)return;n.addEventListener('pointerenter',()=>cursor.classList.add('is-play'));n.addEventListener('pointerleave',()=>cursor.classList.remove('is-play'))};
 
 /* ---------- Brand films: screen + film strip ---------- */
@@ -183,7 +183,7 @@ document.querySelectorAll('.ad-feed[data-source]').forEach(adFeed);
 (()=>{
 'use strict';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const lowData=(()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||'')))}catch(e){return false}})();
+const lowData=(()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))}catch(e){return false}})();
 
 const vids=[...document.querySelectorAll('video[data-autoplay]')];
 const slots=[...document.querySelectorAll('.yt-bg[data-yt]')];
@@ -192,8 +192,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
  const v=e.target;
  if(e.isIntersecting&&!reduce.matches&&!lowData&&!document.hidden){
   if(!v.src){v.src=v.dataset.src;v.addEventListener('error',()=>v.remove(),{once:true})}
-  const p=v.play();if(p)p.then(()=>v.classList.add('is-playing')).catch(()=>{});
- }else if(!v.paused)v.pause();
+  const p=v.play();if(p)p.then(()=>{v.classList.remove('wants-play');v.classList.add('is-playing')}).catch(()=>v.classList.add('wants-play'));
+ }else{v.classList.remove('wants-play');if(!v.paused)v.pause()}
 }),{threshold:.35});
 vids.forEach(v=>io.observe(v));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)vids.forEach(v=>{if(!v.paused)v.pause()})});

@@ -98,3 +98,8 @@ header:hover{background:#0b0d11e0;border-color:#ffffff1f}
 #contact-form .field-error{display:block;margin:8px 0 16px;font-size:12px;line-height:16px;color:#ff8a5c}
 #contact-form [aria-invalid="true"]{border-color:#ff8a5c !important;box-shadow:0 1px 0 #ff8a5c}
 #form-status:not(:empty){margin-top:16px;font-size:14px;line-height:20px;color:#d9d6cf}
+
+/* Phones: keep the small caption on video cards on one line */
+@media (max-width:760px){
+ .arc-caption small,.iv-meta small,.ad-meta small{display:block;max-width:100%;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}

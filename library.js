@@ -5,7 +5,7 @@
 (()=>{
 'use strict';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const lowData=(()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||'')))}catch(e){return false}})();
+const lowData=(()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))}catch(e){return false}})();
 const phone=matchMedia('(max-width: 760px)');
 
 const cursor=document.querySelector('.cursor');
@@ -115,8 +115,8 @@ async function build(root){
  root.append(grid);
 
  // ---- behaviour ----
- const play=v=>{if(!v||reduce.matches||lowData)return;if(!v.src)v.src=v.dataset.src;const p=v.play();if(p)p.then(()=>v.classList.add('is-playing')).catch(()=>{})};
- const stop=v=>{if(v&&!v.paused)v.pause()};
+ const play=v=>{if(!v||reduce.matches||lowData)return;if(!v.src)v.src=v.dataset.src;const p=v.play();if(p)p.then(()=>{v.classList.remove('wants-play');v.classList.add('is-playing')}).catch(()=>v.classList.add('wants-play'))};
+ const stop=v=>{if(!v)return;v.classList.remove('wants-play');if(!v.paused)v.pause()};
  let inView=false,fi=0,next=4,timer=0,turn=0;
  feat.href=href(featList[0]);
  function syncVideos(){

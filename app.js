@@ -149,3 +149,13 @@ if(typeof navigator.vibrate==='function' && matchMedia('(pointer: coarse)').matc
 // Brief cross-page cut. Native navigation and history remain intact.
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.download||a.target||reduce.matches)return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.hash||!u.pathname.endsWith('.html')||u.pathname===location.pathname)return;e.preventDefault();document.body.classList.add('page-exit');setTimeout(()=>location.assign(u.href),270)});addEventListener('pageshow',()=>document.body.classList.remove('page-exit'));
 })();
+
+// Phones in battery-saver mode (and some browsers) refuse to start the muted previews on their own.
+// Previews that were refused are marked; on the visitor's first taps, those on screen start, and the other previews
+// on screen are unlocked (started and stopped at once) so they can play later when the carousel moves to them.
+(()=>{const onScreen=v=>{const r=v.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
+ const kick=()=>{document.querySelectorAll('video[data-src]').forEach(v=>{if(!onScreen(v))return;
+  if(v.classList.contains('wants-play')){const p=v.play();if(p)p.then(()=>{v.classList.remove('wants-play');v.classList.add('is-playing')}).catch(()=>{});v.dataset.unlocked='1';return}
+  if(v.dataset.unlocked||!v.paused)return;v.dataset.unlocked='1';
+  if(!v.src)v.src=v.dataset.src;const p=v.play();v.pause();if(p)p.catch(()=>{})})};
+ ['touchend','click','keydown'].forEach(t=>addEventListener(t,kick,{passive:true,capture:true}));})();

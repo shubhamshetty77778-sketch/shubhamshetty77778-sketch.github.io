@@ -6,7 +6,7 @@
 (()=>{
 'use strict';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const lowData=(()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||'')))}catch(e){return false}})();
+const lowData=(()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))}catch(e){return false}})();
 const phone=matchMedia('(max-width: 760px)');
 
 const cursor=document.querySelector('.cursor');
@@ -187,8 +187,8 @@ function syncVideos(start){
   if(show&&moving&&v.paused)return;   // wait until the glide ends before starting another preview
   if(show){
    if(!v.src)v.src=v.dataset.src;
-   if(v.paused){const p=v.play();if(p)p.then(()=>v.classList.add('is-playing')).catch(()=>{})}
-  }else if(!v.paused){v.pause()}
+   if(v.paused){const p=v.play();if(p)p.then(()=>{v.classList.remove('wants-play');v.classList.add('is-playing')}).catch(()=>v.classList.add('wants-play'))}
+  }else{v.classList.remove('wants-play');if(!v.paused)v.pause()}
  });
 }
 
@@ -328,8 +328,8 @@ async function initGrid(block){
  if(!list.length){block.hidden=true;return}
  grid.dataset.n=String(list.length);
  const cnt=block.querySelector('.iv-count');if(cnt)cnt.textContent=String(list.length).padStart(2,'0');
- const play=v=>{if(reduce.matches||lowData)return;if(!v.src)v.src=v.dataset.src;const p=v.play();if(p)p.then(()=>v.classList.add('is-playing')).catch(()=>{})};
- const stop=v=>{if(!v.paused)v.pause();v.classList.remove('is-playing')};
+ const play=v=>{if(reduce.matches||lowData)return;if(!v.src)v.src=v.dataset.src;const p=v.play();if(p)p.then(()=>{v.classList.remove('wants-play');v.classList.add('is-playing')}).catch(()=>v.classList.add('wants-play'))};
+ const stop=v=>{if(!v.paused)v.pause();v.classList.remove('is-playing','wants-play')};
  const touch=true; // previews play whenever they are on screen
  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{
   const v=e.target.querySelector('video');if(v)(e.isIntersecting?play:stop)(v)}),{threshold:.6}):null;
