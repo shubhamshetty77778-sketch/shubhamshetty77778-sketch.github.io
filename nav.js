@@ -28,7 +28,7 @@ if(flow){
  const groups=[top];
  if(scrub){document.body.classList.add('has-scrub-cats');const t=makeTabs('scrub-cats');const hint=scrub.querySelector('.scrub-hint');if(hint)hint.replaceWith(t.box);else scrub.insertBefore(t.box,scrub.querySelector('.timeline-toggle'));t.box.setAttribute('aria-label','Work categories (timeline)');groups.push(t)}
  const links=top.ls;
- const barH=()=>bar.offsetHeight;
+ const barH=()=>getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0;   // on desktop the bar does not follow the page
  const setTop=()=>{bar.style.top=Math.round(headH())+'px';document.documentElement.style.setProperty('--cat-offset',Math.round(headH()+barH()+16)+'px')};
  setTop();addEventListener('resize',setTop);
  let userMoved=false,fixT=[];
@@ -109,7 +109,7 @@ document.addEventListener('click',e=>{
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(mark)}},{passive:true});
   addEventListener('load',mark);mark();
  }
- document.querySelectorAll('.nav-cats a').forEach(a=>a.addEventListener('click',e=>{   // the menu closes itself (app.js)
+ document.querySelectorAll('.nav-cats a,.footer-col a[href*="#category-"]').forEach(a=>a.addEventListener('click',e=>{   // the menu closes itself (app.js)
   if(!onHome)return;                                                // other pages: go to the home page section
   const tab=document.querySelector('.cat-bar a[href="'+a.hash+'"]');
   if(tab){e.preventDefault();tab.click()}

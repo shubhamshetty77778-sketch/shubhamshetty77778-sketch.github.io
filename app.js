@@ -101,7 +101,7 @@ if(scrubber){
  range.addEventListener('input',()=>{maxScroll=Math.max(0,document.documentElement.scrollHeight-innerHeight);window.scrollTo({top:clamp(Number(range.value)/1000)*maxScroll,behavior:'instant'});sync()});
  scrubber.hidden=false;document.body.classList.add('has-page-scrubber');measure();
  const timelineToggle=scrubber.querySelector('.timeline-toggle'),tracks=scrubber.querySelector('.editor-layout');
- let dockTimer=0,hovering=false,dragging=false,lastDockScroll=scrollY;
+ let dockTimer=0,hovering=false,dragging=false;
  function setTimelineCollapsed(collapsed){
   tracks.hidden=false;tracks.inert=collapsed;tracks.setAttribute('aria-hidden',String(collapsed));
   scrubber.classList.toggle('is-collapsed',collapsed);
@@ -114,11 +114,8 @@ if(scrubber){
    if(!hovering&&!dragging&&!scrubber.contains(document.activeElement))setTimelineCollapsed(true);
   },1300);
  }
- function revealOnScroll(){
-  if(matchMedia('(max-width: 760px)').matches)return;   // phones: keep the timeline small while reading
-  if(Math.abs(scrollY-lastDockScroll)<1)return;
-  lastDockScroll=scrollY;setTimelineCollapsed(false);queueDock();
- }
+ // the timeline stays compact while scrolling; it opens on hover or with its Timeline button
+
  setTimelineCollapsed(true);
  timelineToggle.addEventListener('click',()=>{const collapsed=!scrubber.classList.contains('is-collapsed');setTimelineCollapsed(collapsed);if(!collapsed)queueDock()});
  scrubber.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')hovering=true});
@@ -128,8 +125,6 @@ if(scrubber){
  addEventListener('pointerup',releaseDock);addEventListener('pointercancel',releaseDock);
  scrubber.addEventListener('focusout',queueDock);
  scrubber.addEventListener('keydown',e=>{if(e.key==='Escape'){timelineToggle.focus();setTimelineCollapsed(true)}});
- let revealTick=false;
- addEventListener('scroll',()=>{if(revealTick)return;revealTick=true;requestAnimationFrame(()=>{revealTick=false;revealOnScroll()})},{passive:true});
  addEventListener('pagehide',()=>clearTimeout(dockTimer));
 
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',measure);addEventListener('load',measure,{once:true});addEventListener('portfolio:layout',measure);addEventListener('pageshow',measure);

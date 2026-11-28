@@ -98,7 +98,8 @@ function mount(){
    const career=q('.career');
    if(career){
     gsap.fromTo('.career-progress',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{id:'career-progress',trigger:career,start:'top 65%',end:'bottom 65%',scrub:.2}});
-    qa('.career article').forEach(el=>gsap.fromTo(el.querySelector('div'),{x:mobile?18:65},{x:0,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%',end:'top 50%',scrub:.4}}));
+    // the experience cards rise into place as they scroll in
+    qa('.career article').forEach(el=>gsap.fromTo(el,{y:mobile?16:32,opacity:.4},{y:0,opacity:1,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 95%',end:'top 70%',scrub:.4}}));
    }
    qa('.service-panel').forEach((panel,i)=>{
     const shapes=panel.querySelectorAll('.service-demo i');
