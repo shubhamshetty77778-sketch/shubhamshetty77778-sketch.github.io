@@ -154,3 +154,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.def
   if(v.dataset.unlocked||!v.paused)return;v.dataset.unlocked='1';
   if(!v.src)v.src=v.dataset.src;const p=v.play();v.pause();if(p)p.catch(()=>{})})};
  ['touchend','click','keydown'].forEach(t=>addEventListener(t,kick,{passive:true,capture:true}));})();
+
+// WhatsApp: on computers, chat links open WhatsApp Web directly in a new tab; phones and tablets keep the WhatsApp app link.
+(()=>{const mobile=/Android|iPhone|iPad|iPod|Mobile|Silk|Kindle/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)&&!matchMedia('(pointer: fine)').matches);
+ if(mobile)return;
+ const toWeb=a=>{try{const u=new URL(a.href);if(u.hostname!=='wa.me')return;const phone=u.pathname.replace(/\D/g,'');if(!phone)return;
+  const t=u.searchParams.get('text');   // spaces stay %20 (WhatsApp Web shows a + literally)
+  a.href='https://web.whatsapp.com/send?phone='+phone+(t?'&text='+encodeURIComponent(t):'');a.target='_blank';a.rel='noopener noreferrer';a.dataset.whatsapp='web'}catch(e){}};
+ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(toWeb);
+})();
