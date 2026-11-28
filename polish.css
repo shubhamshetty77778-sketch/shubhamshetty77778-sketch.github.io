@@ -241,3 +241,25 @@ footer.site-footer .footer-note br{display:none}
 /* 5. Counting numbers keep their width steady */
 .lib-num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.rv .rv-in{transform:none;transition:none}}
+
+/* Opening screen tool logos: show each logo whole (the Blender logo is wider than it is tall) */
+.holo-face img{object-fit:contain}
+.holo-tool[aria-label="Blender"] .holo-face img{transform:scale(1.12)}
+/* Phones: After Effects and Blender join the upper row of logos, clear of the hero buttons and the bottom bar */
+@media (max-width:760px){
+ .reference-opening .holo-1{top:20%;bottom:auto;left:25%;right:auto}
+ .reference-opening .holo-5{top:20%;bottom:auto;left:63%;right:auto}
+}
+/* Phones: the AI tools row sits just above the bottom bar instead of behind it */
+@media (max-width:760px){
+ .reference-opening .holo-6,.reference-opening .holo-7,.reference-opening .holo-9,.reference-opening .holo-10{top:auto;bottom:122px}
+}
+@media (max-width:760px) and (max-height:700px){
+ .reference-opening .holo-6,.reference-opening .holo-7,.reference-opening .holo-9,.reference-opening .holo-10{display:none}
+}
+@media (max-width:760px){
+ .reference-opening .holo-6{left:calc(20% - 22px);right:auto}
+ .reference-opening .holo-7{left:calc(40% - 22px);right:auto}
+ .reference-opening .holo-9{left:calc(60% - 22px);right:auto}
+ .reference-opening .holo-10{left:calc(80% - 22px);right:auto}
+}
