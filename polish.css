@@ -93,3 +93,8 @@ header:hover{background:#0b0d11e0;border-color:#ffffff1f}
  .hero-title p,.reference-opening .hero-title p{font-size:14px;line-height:1.5;max-width:300px}
  .button{font-size:12px}
 }
+
+/* Contact form: inline, specific errors */
+#contact-form .field-error{display:block;margin:8px 0 16px;font-size:12px;line-height:16px;color:#ff8a5c}
+#contact-form [aria-invalid="true"]{border-color:#ff8a5c !important;box-shadow:0 1px 0 #ff8a5c}
+#form-status:not(:empty){margin-top:16px;font-size:14px;line-height:20px;color:#d9d6cf}

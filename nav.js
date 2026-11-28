@@ -53,7 +53,10 @@ if(flow){
   if(k!==cur){cur=k;setOn(k);
    groups.forEach(g=>{const a=g.ls[k];g.tr.scrollTo({left:a.offsetLeft-(g.tr.clientWidth-a.offsetWidth)/2,behavior:reduce.matches?'auto':'smooth'})})}
  };
- addEventListener('scroll',update,{passive:true});update();
+ // only work while the work section is near the screen, and at most once per frame
+ let ticking=false,near=true;
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{near=es[0].isIntersecting;update()},{rootMargin:'50% 0px'}).observe(flow);
+ addEventListener('scroll',()=>{if(!near||ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;update()})},{passive:true});update();
 
  // ---- remember where you were, and put you back there when you return ----
  try{history.scrollRestoration='manual'}catch(e){}
