@@ -93,7 +93,7 @@ async function build(root){
 
  // open for projects
  grid.append(el('a','lib-card lib-open','<span>Available for<br>new projects</span><span class="lib-recbadge" aria-hidden="true"><i></i>REC</span>'));
- grid.lastChild.href=base+'contact.html';
+ grid.lastChild.href=base+'index.html#contact';
 
  // total
  grid.append(el('div','lib-card lib-total','<span class="lib-num lib-num-cool">'+list.length+'</span><span class="lib-bracket">videos in this collection</span>'));

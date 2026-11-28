@@ -6,7 +6,8 @@
 'use strict';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const header=document.querySelector('header');
-const headH=()=>header?header.getBoundingClientRect().height:0;
+// the header floats a little below the top edge, so count that gap too
+const headH=()=>header?header.offsetHeight+(parseFloat(getComputedStyle(header).top)||0):0;
 
 // ---- 1. category bar ----
 const flow=document.querySelector('.work-flow');
@@ -93,4 +94,25 @@ document.addEventListener('click',e=>{
   if(ref&&ref.origin===location.origin&&/\/(index|work)\.html$|\/$/.test(ref.pathname)&&history.length>1){e.preventDefault();history.back()}
  }catch(err){}
 });
+
+// ---- 4. main menu: mark the section in view (home page), and route the phone menu's work categories ----
+{
+ const onHome=/\/(index\.html)?$/.test(location.pathname);
+ const menu=[...document.querySelectorAll('header nav > a[href*="#"]')];
+ const secs=onHome?menu.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean):[];
+ if(secs.length){
+  let cur=null,tick=false;
+  const mark=()=>{tick=false;const line=innerHeight*.35;let on=null;
+   secs.forEach(sec=>{if(sec.getBoundingClientRect().top<=line)on=sec});
+   if(on===cur)return;cur=on;
+   menu.forEach(a=>{if(on&&a.hash==='#'+on.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(mark)}},{passive:true});
+  addEventListener('load',mark);mark();
+ }
+ document.querySelectorAll('.nav-cats a').forEach(a=>a.addEventListener('click',e=>{   // the menu closes itself (app.js)
+  if(!onHome)return;                                                // other pages: go to the home page section
+  const tab=document.querySelector('.cat-bar a[href="'+a.hash+'"]');
+  if(tab){e.preventDefault();tab.click()}
+ }));
+}
 })();

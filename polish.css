@@ -103,3 +103,33 @@ header:hover{background:#0b0d11e0;border-color:#ffffff1f}
 @media (max-width:760px){
  .arc-caption small,.iv-meta small,.ad-meta small{display:block;max-width:100%;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* Navigation: work categories in the phone menu, and a short "Hire me" button on phones and tablets */
+.nav-cats,.cta-short{display:none}
+.nav-cta b{font-weight:inherit}
+@media (max-width:1100px){
+ header .nav-cta.nav-cta{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid #ffffff33;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+ .nav-cta span{margin-left:0}
+ .cta-long{display:none}.cta-short{display:inline}
+}
+@media (max-width:760px){
+ header{gap:0}
+ .wordmark{margin-right:auto}
+ header .nav-cta.nav-cta{order:1;margin-right:12px;padding:6px 12px;border:1px solid #ffffff33}
+ header .nav-cta.nav-cta span{display:none}
+ .menu-toggle{order:2;gap:10px}
+ header,.edition-two header{background:#0b0d11fa}
+ nav.open{max-height:calc(100dvh - 100px);overflow-y:auto}
+ .nav-cats{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin-top:4px;padding-top:20px;border-top:1px solid #ffffff14}
+ .nav-cats-label{grid-column:1/-1;margin-bottom:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8e9097}
+ nav .nav-cats a{display:flex;gap:8px;align-items:baseline;padding:8px 0;font-size:16px;line-height:24px;color:#d9d6cf}
+ nav .nav-cats a i{font-style:normal;font-size:12px;color:var(--accent)}
+ nav .nav-cats a[aria-current]:after{display:none}
+}
+/* Small phones: the menu button shows just its + sign (it is still announced as "Menu") */
+@media (max-width:380px){
+ .menu-toggle{font-size:0;gap:0}
+ .menu-toggle span{font-size:24px}
+ header .nav-cta.nav-cta{margin-right:10px;padding:6px 10px;font-size:13px}
+ .wordmark{font-size:18px}
+}
