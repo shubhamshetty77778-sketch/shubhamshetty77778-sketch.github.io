@@ -216,3 +216,28 @@ footer.site-footer .footer-note br{display:none}
  .footer-actions .button{justify-content:space-between}
  .footer-cols{gap:32px 16px;padding:40px 0}
 }
+
+/* ---- Interactive touches (interact.js) ---- */
+/* 1. Skim: playhead and timecode over the video being scrubbed */
+.is-skimming{position:relative}
+.skim-ui{position:absolute;inset:0;z-index:6;pointer-events:none;--k:0}
+.skim-head{position:absolute;top:0;bottom:0;left:calc(var(--k)*100%);width:2px;margin-left:-1px;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.skim-ui:after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--accent) calc(var(--k)*100%),#ffffff33 0)}
+.skim-tc{position:absolute;top:10px;left:clamp(40px,calc(var(--k)*100%),calc(100% - 40px));transform:translateX(-50%);padding:3px 8px;border-radius:6px;background:#0b0d11d9;color:#f0ece4;font:500 12px/16px 'Space Grotesk',monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.arc-card,.iv-card,.fs-screen,.lib-tile,.ad-phone,.work-object{-webkit-touch-callout:none}
+/* 2. Headings cut in line by line */
+.rv .rv-line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.rv .rv-in{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease-out) calc(var(--i,0)*90ms)}
+.rv.rv-on .rv-in{transform:none}
+/* 3. Tilt with a soft light that follows the mouse */
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));transition:transform .6s var(--ease-out),box-shadow .5s var(--ease-out),border-color .3s var(--ease-out),background .3s var(--ease-out)}
+.tilt.is-tilting{transition:transform .15s linear,box-shadow .5s var(--ease-out),border-color .3s var(--ease-out),background .3s var(--ease-out)}
+.ad-phone:hover .ad-device.tilt,.channel-card.tilt:hover{--lift:-6px}
+.tilt.is-tilting:before{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#ffffff1f,transparent 55%)}
+.iv-media.tilt,.lib-tile.tilt,.fs-screen.tilt,.career article.tilt,.ad-device.tilt{position:relative}
+/* 4. Magnetic buttons */
+.hero-contact,.hero-explore,header .nav-cta,.footer-actions .button,#contact-form button[type=submit],.lib-btn{transition:translate .45s var(--ease-out),background .3s var(--ease-out),color .3s var(--ease-out),border-color .3s var(--ease-out),transform .3s var(--ease-out)}
+.is-magnet{transition-duration:.15s,.3s,.3s,.3s,.3s}
+/* 5. Counting numbers keep their width steady */
+.lib-num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.rv .rv-in{transform:none;transition:none}}
