@@ -1,8 +1,6 @@
-/* Desktop refinements (screens wider than 1100px).
-   Phones and tablets never load these rules, so the mobile site stays exactly as it is.
+/* Site polish for every screen size: phones, tablets and desktops.
    Based on the redesign checklist from elayadesign/ai-design-skills: readable type, measured line length,
    one easing curve for motion, pressed states, and a floating header. */
-@media (min-width:1101px){
 :root{--ease-out:cubic-bezier(.22,1,.36,1)}
 
 /* Readable type: no reading text under 12px */
@@ -47,12 +45,8 @@
  .scrub-cats .cat-track a span,
  .timeline-toggle,
  .edition-two .footer-note,
- .ss-q{font-size:12px}
-nav a,.edition-two nav a{font-size:14px}
-footer div > a,footer div > p{font-size:12px}
-.nav-cta{font-size:14px;font-weight:600}
-.hero-contact,.reference-opening .hero-contact{font-size:14px;font-weight:600}
-.hero-explore,.reference-opening .hero-explore{font-size:14px}
+ .ss-q,
+footer div > a,footer div > p,.fs-cta,.haptic-toggle{font-size:12px}
 
 /* Line length and wrapping */
 h1,h2,h3,.eyebrow{text-wrap:balance}
@@ -67,6 +61,9 @@ a.button:active,.button:active,.hero-contact:active,.hero-explore:active,.nav-ct
 .arc-controls button:active,.fs-thumb:active,.timeline-toggle:active,.menu-toggle:active,
 button[type=submit]:active,.text-link:active{scale:.98}
 .iv-card:active,.ad-phone:active,.lib-card:active,.channel-card:active{scale:.99}
+@media (prefers-reduced-motion:reduce){
+ a.button:active,.button:active,.hero-contact:active,.nav-cta:active,.iv-card:active,.ad-phone:active,.lib-card:active{scale:none}
+}
 
 /* Floating header: lifted off the edge on a translucent, blurred surface */
 header,.edition-two header{top:12px;margin:12px 24px 0;padding:14px calc(var(--pad) - 25px);border:1px solid #ffffff14;border-radius:16px;
@@ -75,7 +72,24 @@ header,.edition-two header{top:12px;margin:12px 24px 0;padding:14px calc(var(--p
 header:hover{background:#0b0d11e0;border-color:#ffffff1f}
 .nav-cta{transition:background .3s var(--ease-out),border-color .3s var(--ease-out),color .3s var(--ease-out)}
 .nav-cta:hover{background:#ffffff10}
+
+/* Buttons and menu on tablets and desktops */
+@media (min-width:761px){
+ nav a,.edition-two nav a{font-size:14px}
+ .nav-cta{font-size:14px;font-weight:600}
+ .hero-contact,.reference-opening .hero-contact{font-size:14px;font-weight:600}
+ .hero-explore,.reference-opening .hero-explore{font-size:14px}
+ .hero-title p,.reference-opening .hero-title p{font-size:14px;line-height:1.5;max-width:300px}
+ .button{font-size:12px}
 }
-@media (min-width:1101px) and (prefers-reduced-motion:reduce){
- a.button:active,.button:active,.hero-contact:active,.nav-cta:active,.iv-card:active,.ad-phone:active,.lib-card:active{scale:none}
+
+/* Phones: a slimmer floating bar, and the menu opens as a matching panel just below it */
+@media (max-width:760px){
+ header,.edition-two header{top:8px;margin:8px 12px 0;padding:12px calc(var(--pad) - 10px);border-radius:14px}
+ nav,.edition-two nav{top:calc(100% + 8px);border:1px solid #ffffff14;border-radius:14px;background:#12151af2;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 16px 40px #05060a80}
+ .hero-contact,.reference-opening .hero-contact{font-size:14px;font-weight:600}
+ .hero-explore,.reference-opening .hero-explore{font-size:14px}
+ .hero-title p,.reference-opening .hero-title p{font-size:14px;line-height:1.5;max-width:300px}
+ .button{font-size:12px}
 }
