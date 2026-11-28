@@ -268,7 +268,8 @@
 "country": "United States",
 "region": "Iowa",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "D8L9yxG3FOKW",
@@ -278,7 +279,50 @@
 "device": "computer",
 "src": "direct link",
 "tz": "America/Los Angeles",
-"n": 1
+"n": 1,
+"mailed": true
+},
+{
+"id": "mOCjzfPUmgXW",
+"t": 1795853879,
+"sid": "3308o0fq",
+"page": "Every Frame Has a Story",
+"device": "computer",
+"src": "direct link",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"n": 5,
+"first": "2026-11-12"
+},
+{
+"id": "Cwho71lV5p2y",
+"t": 1795853886,
+"sid": "b430ttro",
+"page": "Every Frame Has a Story",
+"device": "computer",
+"src": "direct link",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "",
+"city": "",
+"n": 1,
+"mailed": true
+},
+{
+"id": "48p2mzn2TFyz",
+"t": 1795853930,
+"sid": "3jumqzuc",
+"page": "Every Frame Has a Story",
+"device": "phone",
+"src": "web.whatsapp.com",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "",
+"city": "",
+"n": 1,
+"mailed": true
 }
 ],
 "sessions": {
@@ -743,7 +787,387 @@
 "t0": 1795760863,
 "t1": 1795760863,
 "mailed": true
+},
+"3308o0fq": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 5,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 16,
+"span": 16,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795853893,
+"t1": 1795853893,
+"mailed": true
+},
+"ke723n82": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 6,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 8,
+"span": 8,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795854155,
+"t1": 1795854155,
+"mailed": true
+},
+"o64qkv0z": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 7,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 4,
+"span": 4,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795855363,
+"t1": 1795855363,
+"mailed": true
+},
+"ric3v40c": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 8,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 10,
+"span": 10,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795860924,
+"t1": 1795860924,
+"mailed": true
+},
+"epiqxbn6": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 9,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 10,
+"span": 10,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795861446,
+"t1": 1795861446,
+"mailed": true
+},
+"pj7ly3rj": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 10,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 66,
+"span": 66,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795861792,
+"t1": 1795861792,
+"mailed": true
+},
+"iybx5sat": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 11,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 19,
+"span": 153,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795861901,
+"t1": 1795862048,
+"mailed": true
+},
+"awzgg5wt": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 12,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 41,
+"span": 158,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795862074,
+"t1": 1795862209,
+"mailed": true
+},
+"ow3bvpat": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 13,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 35,
+"span": 46,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795862270,
+"t1": 1795862310,
+"mailed": true
+},
+"p8mgagh9": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 14,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 3,
+"span": 73,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795862349,
+"t1": 1795862419,
+"mailed": true
+},
+"jxx1uc2t": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 15,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 3,
+"span": 3,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795862488,
+"t1": 1795862488,
+"mailed": true
+},
+"0immbo6m": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 16,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 45,
+"span": 66,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795862685,
+"t1": 1795862705,
+"mailed": true
+},
+"dfo8j0mn": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 17,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 35,
+"span": 40,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795862710,
+"t1": 1795862746,
+"mailed": true
+},
+"jjra7weo": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 18,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 10,
+"span": 10,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795862823,
+"t1": 1795862823,
+"mailed": true
+},
+"du724tqb": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 19,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 33,
+"span": 33,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795862976,
+"t1": 1795862976,
+"mailed": true
+},
+"warrxubp": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 20,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 14,
+"span": 44,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795863288,
+"t1": 1795863329,
+"mailed": true
+},
+"3lua157h": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 21,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 20,
+"span": 252,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795863333,
+"t1": 1795863583,
+"mailed": true
+},
+"j7pr92a4": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 22,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 22,
+"span": 22,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795863760,
+"t1": 1795863762,
+"mailed": true
+},
+"xqx0nhqj": {
+"day": "2026-11-28",
+"first": "2026-11-12",
+"n": 23,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 17,
+"span": 68,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1795863812,
+"t1": 1795863871,
+"mailed": true
 }
 },
-"updated": 1795791325
+"updated": 1795884463
 }
