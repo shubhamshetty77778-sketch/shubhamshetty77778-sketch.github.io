@@ -292,3 +292,8 @@ body::after{content:'';position:fixed;inset:-40%;z-index:2147483000;pointer-even
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:clip}
 .lenis.lenis-smooth iframe{pointer-events:none}
+
+/* WhatsApp buttons carry the WhatsApp icon so they are easy to spot */
+.wa-label{display:inline-flex;align-items:center;gap:10px;font-weight:inherit}
+.wa-icon{width:20px;height:20px;flex:none;display:block}
+@media (max-width:760px){.contact-main-actions .whatsapp-cta{padding-left:0}}
