@@ -1,0 +1,173 @@
+
+/* Services motion graphics (built by build_scenes.py). One 8-second loop per scene.
+   Scenes only run while on screen (skills.js adds .is-live) and hold a still frame when motion is reduced. */
+.mg2{--ms-text:#9aa1ad;--ms-line:#ffffff17;--ms-panel:#ffffff07;font-family:'Space Grotesk',Arial,sans-serif}
+.mg2 *{animation-duration:8s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+.mg2:not(.is-live) *{animation-play-state:paused!important}
+.ms-chrome circle{fill:#ffffff1f}.ms-chrome circle:first-child{fill:#ff6b5f99}
+.ms-chrome text{font-size:9px;fill:var(--ms-text);letter-spacing:.02em}
+.ms-label{font-size:8.5px;fill:var(--ms-text)}
+.ms-tag{font-size:8px;font-weight:600;letter-spacing:.14em;fill:#fff;opacity:.75}
+.ms-panel{fill:var(--ms-panel);stroke:var(--ms-line)}
+.ms-frame{fill:none;stroke:#ffffff26}
+.ms-lane{fill:#ffffff06}
+.ms-ruler{stroke:#ffffff2a;stroke-width:1}
+.ms-playline{stroke:#fff;stroke-width:1.4;opacity:.9}
+.ms-playhead{fill:#fff}
+.mg2 g[transform],.mg2 path[transform]{transform-box:view-box;transform-origin:0 0}
+.mg2 [class*="ed-"],.mg2 [class*="sh-"],.mg2 [class*="mo-"],.mg2 [class*="so-"],.mg2 [class*="po-"],.mg2 [class*="st-"]{transform-box:fill-box}
+
+/* 1. edit */
+.ed-shot{opacity:0;animation-timing-function:steps(1,end)}
+.ed-s1{animation-name:ed-s1}.ed-s2{animation-name:ed-s2}.ed-s3{animation-name:ed-s3}
+@keyframes ed-s1{0%,29%{opacity:1}29.5%,100%{opacity:0}}
+@keyframes ed-s2{0%,29%{opacity:0}29.5%,58.6%{opacity:1}59%,100%{opacity:0}}
+@keyframes ed-s3{0%,58.6%{opacity:0}59%,96%{opacity:1}100%{opacity:0}}
+.ed-s1{opacity:1}
+.ed-win{fill:var(--ui-accent);opacity:.7}
+.ed-prog{fill:#fff;opacity:.85;transform-origin:left center;animation-name:ed-prog;animation-timing-function:linear}
+@keyframes ed-prog{0%{transform:scaleX(0)}88%,100%{transform:scaleX(1)}}
+.ed-wheelring{fill:none;stroke:#ffffff2e;stroke-width:6;stroke-dasharray:4 3}
+.ed-dot{fill:#fff;stroke:var(--ui-accent);stroke-width:1.4}
+.ed-track{fill:#ffffff1c}
+.ed-knob{fill:#fff;stroke:var(--ui-accent);stroke-width:1.4;animation-name:ed-knob}
+.ed-k1{animation-delay:-2.6s}.ed-k2{animation-delay:-5.1s}
+@keyframes ed-knob{0%,100%{transform:translateX(0)}25%{transform:translateX(16px)}55%{transform:translateX(-10px)}80%{transform:translateX(24px)}}
+.ed-title rect{fill:#f2b45c}.ed-title text{font-size:7.5px;font-weight:600;fill:#2b1a05}
+.ed-title{transform-origin:left center;animation-name:ed-title}
+@keyframes ed-title{0%,38%{transform:scaleX(0);opacity:0}43%,94%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.ed-c1{fill:var(--ui-accent)}.ed-c2{fill:var(--ui-secondary)}.ed-c3{fill:var(--ui-accent);opacity:.7}
+.ed-gap{fill:#101114;opacity:0;animation-name:ed-gap}
+@keyframes ed-gap{0%,68%{opacity:0}69%,96%{opacity:1}100%{opacity:0}}
+.ed-razor{stroke:#ff8a5c;stroke-width:1.6;opacity:0;animation-name:ed-razor}
+@keyframes ed-razor{0%,64%{opacity:0;transform:translateY(-8px)}67%{opacity:1;transform:none}72%{opacity:1}76%,100%{opacity:0}}
+.ed-wa rect{fill:var(--ui-accent);opacity:.8}.ed-wb rect{fill:var(--ui-secondary);opacity:.75}
+.ed-b0,.ed-b1,.ed-b2,.ed-b3{transform-origin:center;animation-name:ed-bar;animation-duration:1.2s;animation-timing-function:ease-in-out}
+.ed-b1{animation-delay:-.3s}.ed-b2{animation-delay:-.6s}.ed-b3{animation-delay:-.9s}
+@keyframes ed-bar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
+.ed-play{animation-name:ed-play;animation-timing-function:linear}
+@keyframes ed-play{0%{transform:translateX(0);opacity:1}88%{transform:translateX(324px);opacity:1}92%{transform:translateX(324px);opacity:0}96%{transform:translateX(0);opacity:0}100%{transform:translateX(0);opacity:1}}
+
+/* 2. shoot */
+.sh-thirds{stroke:#ffffff1a;stroke-width:1;stroke-dasharray:3 4}
+.sh-corners{stroke:#ffffffb0;stroke-width:2;fill:none}
+.sh-box{stroke:#fff;stroke-width:2;fill:none;transform-origin:center;animation-name:sh-box}
+@keyframes sh-box{0%,16%{transform:scale(1.45);stroke:#fff;opacity:.55}30%{transform:scale(.96);stroke:#fff;opacity:1}34%,84%{transform:scale(1);stroke:#8ff0b8;opacity:1}92%,100%{transform:scale(1.45);stroke:#fff;opacity:.55}}
+.sh-lock{font-size:8px;letter-spacing:.2em;fill:#8ff0b8;opacity:0;animation-name:sh-lock}
+@keyframes sh-lock{0%,32%{opacity:0}36%,82%{opacity:1}86%,100%{opacity:0}}
+.sh-hud text{font-size:8.5px;fill:#e8ece9;letter-spacing:.06em}
+.sh-rec{fill:#ff4d4d;animation-name:sh-rec;animation-duration:1s;animation-timing-function:steps(1,end)}
+@keyframes sh-rec{0%,55%{opacity:1}56%,100%{opacity:.15}}
+.sh-bat{fill:none;stroke:#e8ece9;stroke-width:1}.sh-batfill{fill:#8ff0b8}
+.sh-scale{stroke:#ffffff80;stroke-width:1}
+.sh-needle{fill:#8ff0b8;animation-name:sh-needle}
+@keyframes sh-needle{0%{transform:translateX(-34px)}25%{transform:translateX(22px)}45%,85%{transform:translateX(0)}100%{transform:translateX(-34px)}}
+.sh-m1,.sh-m2{fill:#8ff0b8;opacity:.85;transform-origin:bottom center;animation-name:sh-meter;animation-duration:.9s;animation-timing-function:ease-in-out}
+.sh-m2{animation-delay:-.4s}
+@keyframes sh-meter{0%,100%{transform:scaleY(.35)}30%{transform:scaleY(.8)}60%{transform:scaleY(.5)}80%{transform:scaleY(.95)}}
+.sh-bokeh{animation-name:sh-drift;animation-timing-function:ease-in-out}
+@keyframes sh-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,3px)}}
+
+/* 3. motion */
+.mo-grid circle{fill:#ffffff22}
+.mo-path{fill:none;stroke:#ffffff40;stroke-width:1.4;stroke-dasharray:4 5}
+.mo-key{fill:#101114;stroke:var(--ui-accent);stroke-width:1.6}
+.mo-obj rect,.mo-ghost rect{fill:var(--ui-accent)}
+.mo-core{fill:#fff}
+.mo-axis{stroke:#ffffff26;fill:none}
+.mo-speed{fill:none;stroke-width:2.6;stroke-linecap:round}
+.mo-handles path{stroke:#ffffff40;stroke-width:1}.mo-handles circle{fill:#101114;stroke:#fff;stroke-width:1.4}
+.mo-play{animation-name:mo-play;animation-timing-function:linear}
+@keyframes mo-play{0%{transform:translateX(0)}42%{transform:translateX(320px)}52%{transform:translateX(320px)}94%{transform:translateX(0)}100%{transform:translateX(0)}}
+
+/* 4. social */
+.so-phone{fill:#0b0c10;stroke:#ffffff40;stroke-width:1.5}
+.so-notch{fill:#0b0c10}
+.so-feed{animation-name:so-feed}
+@keyframes so-feed{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-206px)}66%,94%{transform:translateY(-412px)}99%,100%{transform:translateY(-618px)}}
+.so-progress-bg{fill:#ffffff40}.so-progress{fill:#fff;transform-origin:left center;animation-name:so-prog;animation-timing-function:linear}
+@keyframes so-prog{0%{transform:scaleX(0)}28%{transform:scaleX(1)}33%{transform:scaleX(0)}61%{transform:scaleX(1)}66%{transform:scaleX(0)}94%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.so-heart{fill:none;stroke:#fff;stroke-width:1.6;transform-origin:center;animation-name:so-heart}
+@keyframes so-heart{0%,8%,36%,41%,69%,74%{fill:transparent;stroke:#fff;transform:scale(1)}11%,44%,77%{fill:#ff4d6d;stroke:#ff4d6d;transform:scale(1.35)}15%,30%,48%,63%,81%,94%{fill:#ff4d6d;stroke:#ff4d6d;transform:scale(1)}100%{fill:transparent;stroke:#fff}}
+.so-icon{fill:none;stroke:#fff;stroke-width:1.5}
+.so-float path{fill:#ff4d6d}
+.so-float{opacity:0;animation-name:so-float;animation-timing-function:cubic-bezier(.2,.6,.3,1)}
+.so-f1{animation-delay:.25s}.so-f2{animation-delay:.5s}
+@keyframes so-float{0%,10%{opacity:0;transform:translate(0,0)}12%{opacity:1}26%{opacity:0;transform:translate(-14px,-70px)}43%{opacity:0;transform:translate(0,0)}45%{opacity:1}59%{opacity:0;transform:translate(12px,-70px)}76%{opacity:0;transform:translate(0,0)}78%{opacity:1}92%,100%{opacity:0;transform:translate(-8px,-70px)}}
+.so-big{font-size:22px;font-weight:600;fill:#fff;letter-spacing:-.02em}
+.so-spark{fill:none;stroke:var(--ui-accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:120;animation-name:so-spark}
+@keyframes so-spark{0%{stroke-dashoffset:120}40%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:120}}
+.so-chip rect{fill:color-mix(in srgb,var(--ui-accent) 22%,transparent);stroke:var(--ui-accent)}.so-chip text{font-size:8px;fill:#fff;font-weight:600}
+.so-chip{transform-origin:center;animation-name:so-chip}
+@keyframes so-chip{0%,40%{opacity:0;transform:translateY(6px) scale(.8)}46%,88%{opacity:1;transform:none}94%,100%{opacity:0}}
+.so-fmt rect{fill:#ffffff08;stroke:#ffffff26}.so-fmt text{font-size:8.5px;fill:var(--ms-text)}
+.so-fmt rect,.so-fmt text{animation-timing-function:steps(1,end)}
+.so-fmt0 rect{animation-name:so-on0}.so-fmt1 rect{animation-name:so-on1}.so-fmt2 rect{animation-name:so-on2}
+.so-fmt0 text{animation-name:so-t0}.so-fmt1 text{animation-name:so-t1}.so-fmt2 text{animation-name:so-t2}
+@keyframes so-on0{0%,33%{fill:var(--ui-accent);stroke:var(--ui-accent)}34%,100%{fill:#ffffff08;stroke:#ffffff26}}
+@keyframes so-on1{0%,33%{fill:#ffffff08;stroke:#ffffff26}34%,66%{fill:var(--ui-accent);stroke:var(--ui-accent)}67%,100%{fill:#ffffff08;stroke:#ffffff26}}
+@keyframes so-on2{0%,66%{fill:#ffffff08;stroke:#ffffff26}67%,100%{fill:var(--ui-accent);stroke:var(--ui-accent)}}
+@keyframes so-t0{0%,33%{fill:#1a1208}34%,100%{fill:var(--ms-text)}}
+@keyframes so-t1{0%,33%{fill:var(--ms-text)}34%,66%{fill:#1a1208}67%,100%{fill:var(--ms-text)}}
+@keyframes so-t2{0%,66%{fill:var(--ms-text)}67%,100%{fill:#1a1208}}
+.so-toast rect{fill:#16181d;stroke:#ffffff26}.so-toast circle{fill:#8ff0b8}.so-toast text{font-size:8.5px;fill:#e8ece9}
+.so-toast{animation-name:so-toast}
+@keyframes so-toast{0%,78%{opacity:0;transform:translateY(10px)}83%,96%{opacity:1;transform:none}100%{opacity:0}}
+
+/* 5. podcast */
+.po-pg{opacity:0;animation-timing-function:steps(1,end)}
+.po-p0{opacity:1;animation-name:po-p0}.po-p1{animation-name:po-p1}.po-p2{animation-name:po-p2}
+@keyframes po-p0{0%,33%{opacity:1}33.5%,100%{opacity:0}}
+@keyframes po-p1{0%,33%{opacity:0}33.5%,66%{opacity:1}66.5%,100%{opacity:0}}
+@keyframes po-p2{0%,66%{opacity:0}66.5%,100%{opacity:1}}
+.po-live rect{fill:#ff4d4d}.po-live circle{fill:#fff;animation-name:sh-rec;animation-duration:1s;animation-timing-function:steps(1,end)}.po-live text{font-size:7.5px;font-weight:700;fill:#fff;letter-spacing:.12em}
+.po-tileframe{fill:none;stroke:#ffffff26;stroke-width:1.2;animation-timing-function:steps(1,end)}
+.po-tilelabel{font-size:7.5px;fill:#e8ece9}
+.po-t0 .po-tileframe{animation-name:po-f0}.po-t1 .po-tileframe{animation-name:po-f1}.po-t2 .po-tileframe{animation-name:po-f2}
+@keyframes po-f0{0%,33%{stroke:#ff4d4d;stroke-width:2.4}33.5%,100%{stroke:#ffffff26;stroke-width:1.2}}
+@keyframes po-f1{0%,33%{stroke:#ffffff26;stroke-width:1.2}33.5%,66%{stroke:#ff4d4d;stroke-width:2.4}66.5%,100%{stroke:#ffffff26;stroke-width:1.2}}
+@keyframes po-f2{0%,66%{stroke:#ffffff26;stroke-width:1.2}66.5%,100%{stroke:#ff4d4d;stroke-width:2.4}}
+.po-wa rect{fill:var(--ui-accent)}.po-wb rect{fill:#c7e98f;opacity:.75}
+.po-wave rect{transform-origin:center;animation-name:po-bar;animation-duration:.9s;animation-timing-function:ease-in-out}
+.po-b1{animation-delay:-.18s}.po-b2{animation-delay:-.36s}.po-b3{animation-delay:-.54s}.po-b4{animation-delay:-.72s}
+.po-wb rect{animation-name:po-bar2;animation-duration:1.15s}
+@keyframes po-bar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.3)}}
+@keyframes po-bar2{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.po-mbg{fill:#ffffff10}
+.po-m{fill:#8fd46b;transform-origin:bottom center;animation-name:sh-meter;animation-duration:.8s;animation-timing-function:ease-in-out}
+.po-m1{animation-delay:-.35s;fill:#c7e98f}
+
+/* 6. story */
+.st-card{fill:#ffffff08;stroke:#ffffff26}
+.st-sketch{fill:none;stroke:#e8ece9;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.st-p0 .st-sketch{animation-name:st-d0}.st-p1 .st-sketch{animation-name:st-d1}.st-p2 .st-sketch{animation-name:st-d2}.st-p3 .st-sketch{animation-name:st-d3}
+@keyframes st-d0{0%{stroke-dashoffset:1}12%,88%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:1}}
+@keyframes st-d1{0%,12%{stroke-dashoffset:1}24%,88%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:1}}
+@keyframes st-d2{0%,24%{stroke-dashoffset:1}36%,88%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:1}}
+@keyframes st-d3{0%,36%{stroke-dashoffset:1}48%,88%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:1}}
+.st-p0 .st-card{animation-name:st-c0}.st-p1 .st-card{animation-name:st-c1}.st-p2 .st-card{animation-name:st-c2}.st-p3 .st-card{animation-name:st-c3}
+@keyframes st-c0{0%,12%{stroke:var(--ui-accent)}13%,100%{stroke:#ffffff26}}
+@keyframes st-c1{0%,12%{stroke:#ffffff26}13%,24%{stroke:var(--ui-accent)}25%,100%{stroke:#ffffff26}}
+@keyframes st-c2{0%,24%{stroke:#ffffff26}25%,36%{stroke:var(--ui-accent)}37%,100%{stroke:#ffffff26}}
+@keyframes st-c3{0%,36%{stroke:#ffffff26}37%,48%{stroke:var(--ui-accent)}49%,100%{stroke:#ffffff26}}
+.st-arrow{fill:none;stroke:var(--ui-accent);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1}
+.st-a0{animation-name:st-d1}.st-a1{animation-name:st-d2}.st-a2{animation-name:st-d3}
+.st-num{fill:var(--ui-accent)}
+.st-slug{font-size:8.5px;font-weight:600;letter-spacing:.12em;fill:#e8ece9}
+.st-line{fill:#ffffff30;transform-origin:left center;transform:scaleX(0)}
+.st-l0{animation-name:st-t0}.st-l1{animation-name:st-t1}.st-l2{animation-name:st-t2}
+@keyframes st-t0{0%,48%{transform:scaleX(0)}56%,90%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
+@keyframes st-t1{0%,56%{transform:scaleX(0)}64%,90%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
+@keyframes st-t2{0%,64%{transform:scaleX(0)}72%,90%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
+.st-note rect{fill:#f2e7a8;opacity:.92}.st-note text{font-size:8px;fill:#2b2508}
+.st-note{animation-name:st-note;transform-origin:center}
+@keyframes st-note{0%,70%{opacity:0;transform:rotate(-6deg) translateY(8px)}76%,92%{opacity:1;transform:rotate(-2deg)}98%,100%{opacity:0}}
+.st-divider{stroke:#ffffff1f;stroke-dasharray:3 4}
+.st-arc{fill:none;stroke:var(--ui-accent);stroke-width:2.4;stroke-linecap:round}
+.st-dot{fill:#fff;stroke:var(--ui-accent);stroke-width:2.4}
+.st-revealrect{transform-origin:left center;animation-name:st-reveal;animation-timing-function:cubic-bezier(.45,0,.4,1)}
+@keyframes st-reveal{0%{transform:scaleX(0)}86%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+
+/* phones: smaller text inside the scenes is decorative, so keep it readable by simplifying a little */
+@media (max-width:760px){.ms-chrome text:last-child{display:none}}
+@media (prefers-reduced-motion:reduce){.mg2 *{animation:none!important}.st-sketch,.st-arrow{stroke-dashoffset:0}.st-line{transform:none}.sh-lock{opacity:1}}

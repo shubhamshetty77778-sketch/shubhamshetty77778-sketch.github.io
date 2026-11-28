@@ -284,7 +284,7 @@ body::after{content:'';position:fixed;inset:-40%;z-index:2147483000;pointer-even
 .footer-line,main h2{letter-spacing:-.05em}
 .arc-caption small,.iv-meta small,.ad-meta small,.fs-meta,.inline-project-details .meta,.edition-two .work-scene .inline-project-details .meta{text-transform:none;letter-spacing:.02em}
 .inline-project-details .meta{color:#8e9097}
-.service-row svg.mg{filter:saturate(.5) brightness(.9);transition:filter .6s var(--ease-out)}
+.service-row svg.mg{filter:saturate(.8) brightness(.95);transition:filter .6s var(--ease-out)}
 .service-row:hover svg.mg,.service-row:focus-within svg.mg{filter:none}
 @media (hover:none){.service-row svg.mg{filter:saturate(.7)}}
 
