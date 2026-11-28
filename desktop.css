@@ -1,0 +1,81 @@
+/* Desktop refinements (screens wider than 1100px).
+   Phones and tablets never load these rules, so the mobile site stays exactly as it is.
+   Based on the redesign checklist from elayadesign/ai-design-skills: readable type, measured line length,
+   one easing curve for motion, pressed states, and a floating header. */
+@media (min-width:1101px){
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+
+/* Readable type: no reading text under 12px */
+.holo-label,
+ .hero-name-role,
+ .hero-small-label,
+ .reference-opening .hero-small-label,
+ .hero-motion-toggle,
+ .eyebrow,
+ .edition-two .eyebrow,
+ .notice,
+ .edition-two .notice,
+ .cat-track a span,
+ .work-category-heading .eyebrow,
+ .arc-head .eyebrow,
+ .arc-caption small,
+ .arc-count,
+ .fs-index,
+ .fs-meta,
+ .fs-thumb-n,
+ .fs-thumb-len,
+ .iv-count,
+ .iv-meta small,
+ .ad-meta small,
+ .work-scene-copy .eyebrow,
+ .work-scene-number,
+ .meta,
+ .channel-eyebrow,
+ .lib-btn span,
+ .lib-recbadge,
+ .image-tag,
+ .edition-two .image-tag,
+ .career-date,
+ .contact-paths span,
+ .contact-paths p,
+ .edition-two .contact-paths p,
+ label,
+ .form-note,
+ .scrubber-heading,
+ .editor-scrubber .scrubber-heading,
+ .scrub-cats .cat-track a,
+ .scrub-cats .cat-track a span,
+ .timeline-toggle,
+ .edition-two .footer-note,
+ .ss-q{font-size:12px}
+nav a,.edition-two nav a{font-size:14px}
+footer div > a,footer div > p{font-size:12px}
+.nav-cta{font-size:14px;font-weight:600}
+.hero-contact,.reference-opening .hero-contact{font-size:14px;font-weight:600}
+.hero-explore,.reference-opening .hero-explore{font-size:14px}
+
+/* Line length and wrapping */
+h1,h2,h3,.eyebrow{text-wrap:balance}
+p,li{text-wrap:pretty}
+main p{max-width:65ch}
+
+/* Motion: one ease-out curve everywhere, no mechanical "ease" */
+*,*::before,*::after{transition-timing-function:var(--ease-out)}
+
+/* Pressed feedback (uses the separate scale property, so existing transforms are kept) */
+a.button:active,.button:active,.hero-contact:active,.hero-explore:active,.nav-cta:active,.lib-btn:active,
+.arc-controls button:active,.fs-thumb:active,.timeline-toggle:active,.menu-toggle:active,
+button[type=submit]:active,.text-link:active{scale:.98}
+.iv-card:active,.ad-phone:active,.lib-card:active,.channel-card:active{scale:.99}
+
+/* Floating header: lifted off the edge on a translucent, blurred surface */
+header,.edition-two header{top:12px;margin:12px 24px 0;padding:14px calc(var(--pad) - 25px);border:1px solid #ffffff14;border-radius:16px;
+ background:#0b0d11b8;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+ box-shadow:0 12px 32px #05060a66;transition:background .3s var(--ease-out),border-color .3s var(--ease-out)}
+header:hover{background:#0b0d11e0;border-color:#ffffff1f}
+.nav-cta{transition:background .3s var(--ease-out),border-color .3s var(--ease-out),color .3s var(--ease-out)}
+.nav-cta:hover{background:#ffffff10}
+}
+@media (min-width:1101px) and (prefers-reduced-motion:reduce){
+ a.button:active,.button:active,.hero-contact:active,.nav-cta:active,.iv-card:active,.ad-phone:active,.lib-card:active{scale:none}
+}
