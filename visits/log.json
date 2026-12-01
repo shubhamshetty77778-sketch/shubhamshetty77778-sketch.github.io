@@ -336,7 +336,8 @@
 "country": "United States",
 "region": "Virginia",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "WxRPX3AyXaAQ",
@@ -349,7 +350,8 @@
 "country": "United States",
 "region": "District of Columbia",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "Lc8rc9P8BlCq",
@@ -362,7 +364,8 @@
 "country": "United States",
 "region": "District of Columbia",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "C9K3Nc5rzdCP",
@@ -375,7 +378,8 @@
 "country": "United States",
 "region": "District of Columbia",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "09h4Iqpwe43E",
@@ -388,7 +392,8 @@
 "country": "United States",
 "region": "Virginia",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "SBa8BQLcOVIu",
@@ -401,7 +406,8 @@
 "country": "United States",
 "region": "Virginia",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "wJmUFA741mU2",
@@ -414,7 +420,8 @@
 "country": "United States",
 "region": "District of Columbia",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "IiQw2BUw7Civ",
@@ -427,7 +434,8 @@
 "country": "United States",
 "region": "District of Columbia",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "WeOqZJlhw5Vl",
@@ -440,7 +448,8 @@
 "country": "United States",
 "region": "District of Columbia",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "Ec0sIdSqNZCs",
@@ -450,7 +459,8 @@
 "device": "computer",
 "src": "direct link",
 "tz": "America/Los Angeles",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "ca93QzReFBbA",
@@ -460,7 +470,8 @@
 "device": "computer",
 "src": "direct link",
 "tz": "America/Los Angeles",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "TWeGmJtrzcAN",
@@ -473,6 +484,40 @@
 "country": "United States",
 "region": "Virginia",
 "city": "",
+"n": 1,
+"mailed": true
+},
+{
+"id": "2VTenBZHEaqi",
+"t": 1796095355,
+"sid": "tx930trg",
+"page": "Every Frame Has a Story",
+"device": "computer",
+"src": "direct link",
+"tz": "America/Los Angeles",
+"country": "United States",
+"region": "Virginia",
+"city": "",
+"n": 1
+},
+{
+"id": "WKScSnpQAUhy",
+"t": 1796095436,
+"sid": "wcazbeul",
+"page": "Every Frame Has a Story",
+"device": "computer",
+"src": "direct link",
+"tz": "America/Los Angeles",
+"n": 1
+},
+{
+"id": "NB9rZkCd0ezz",
+"t": 1796095436,
+"sid": "y82cxrhz",
+"page": "Every Frame Has a Story",
+"device": "computer",
+"src": "direct link",
+"tz": "America/Los Angeles",
 "n": 1
 }
 ],
@@ -1558,7 +1603,87 @@
 "t0": 1795925470,
 "t1": 1795925470,
 "mailed": true
+},
+"tx930trg": {
+"day": "2026-12-01",
+"first": "2026-12-01",
+"n": 1,
+"from": "direct link",
+"device": "computer",
+"tz": "America/Los Angeles",
+"country": "United States",
+"region": "Virginia",
+"city": "",
+"secs": 10,
+"span": 9,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1796095363,
+"t1": 1796095363,
+"mailed": true
+},
+"wcazbeul": {
+"day": "2026-12-01",
+"first": "2026-12-01",
+"n": 1,
+"from": "direct link",
+"device": "computer",
+"tz": "America/Los Angeles",
+"country": "",
+"region": "",
+"city": "",
+"secs": 17,
+"span": 28,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1796095445,
+"t1": 1796095457,
+"mailed": true
+},
+"y82cxrhz": {
+"day": "2026-12-01",
+"first": "2026-12-01",
+"n": 1,
+"from": "direct link",
+"device": "computer",
+"tz": "America/Los Angeles",
+"country": "",
+"region": "",
+"city": "",
+"secs": 17,
+"span": 16,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1796095445,
+"t1": 1796095445,
+"mailed": true
+},
+"vj24h08w": {
+"day": "2026-12-01",
+"first": "2026-12-01",
+"n": 2,
+"from": "direct link",
+"device": "computer",
+"tz": "America/Los Angeles",
+"country": "United States",
+"region": "District of Columbia",
+"city": "",
+"secs": 21,
+"span": 27,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1796095448,
+"t1": 1796095456,
+"mailed": true
 }
 },
-"updated": 1795958013
+"updated": 1796105255
 }
