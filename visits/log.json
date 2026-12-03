@@ -498,7 +498,8 @@
 "country": "United States",
 "region": "Virginia",
 "city": "",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "WKScSnpQAUhy",
@@ -508,7 +509,8 @@
 "device": "computer",
 "src": "direct link",
 "tz": "America/Los Angeles",
-"n": 1
+"n": 1,
+"mailed": true
 },
 {
 "id": "NB9rZkCd0ezz",
@@ -518,6 +520,33 @@
 "device": "computer",
 "src": "direct link",
 "tz": "America/Los Angeles",
+"n": 1,
+"mailed": true
+},
+{
+"id": "HPU1uUOc47GA",
+"t": 1796294474,
+"sid": "lkg29sid",
+"page": "Every Frame Has a Story",
+"device": "computer",
+"src": "direct link",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Haryana",
+"city": "Gurugram",
+"n": 1
+},
+{
+"id": "hrtcqxa5htNI",
+"t": 1796296800,
+"sid": "5mrdvmr2",
+"page": "Every Frame Has a Story",
+"device": "computer",
+"src": "direct link",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
 "n": 1
 }
 ],
@@ -1683,7 +1712,67 @@
 "t0": 1796095448,
 "t1": 1796095456,
 "mailed": true
+},
+"lkg29sid": {
+"day": "2026-12-03",
+"first": "2026-12-03",
+"n": 1,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Haryana",
+"city": "Gurugram",
+"secs": 11,
+"span": 712,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1796294481,
+"t1": 1796295183,
+"mailed": true
+},
+"32nx5y58": {
+"day": "2026-12-03",
+"first": "2026-12-03",
+"n": 2,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Haryana",
+"city": "Gurugram",
+"secs": 16,
+"span": 80,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1796295286,
+"t1": 1796295352,
+"mailed": true
+},
+"5mrdvmr2": {
+"day": "2026-12-03",
+"first": "2026-12-03",
+"n": 1,
+"from": "direct link",
+"device": "computer",
+"tz": "Asia/Calcutta",
+"country": "India",
+"region": "Karnataka",
+"city": "Bengaluru",
+"secs": 2,
+"span": 2,
+"pages": [
+"Every Frame Has a Story"
+],
+"videos": [],
+"t0": 1796296801,
+"t1": 1796296801,
+"mailed": true
 }
 },
-"updated": 1796105255
+"updated": 1796318972
 }
